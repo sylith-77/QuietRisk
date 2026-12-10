@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "saved_model_max_abs_error": 2.220446049250313e-16,
+  "stored_unique_hits": {
+    "RF": 901,
+    "Recency": 860
+  },
+  "budget": 1823,
+  "review_notebook_executed": true,
+  "initial_tabs": 5,
+  "management_and_latest_views": "passed",
+  "new_fit": 0,
+  "new_performance_evaluation": 0
+}

@@ -1,0 +1,37 @@
+{
+  "selected_variant": "original37",
+  "selection_result": {
+    "key": "46de12d4a2163377",
+    "scenario": "included",
+    "family": "HistGB",
+    "variant": "original37",
+    "feature_count": 37,
+    "parameters": {
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "l2_regularization": 1
+    },
+    "fit_seconds": 15.907,
+    "n": 13501,
+    "churn_events": 6168,
+    "selected": 2702,
+    "hits": 2231,
+    "precision": 0.8256846780162842,
+    "recall": 0.36170557717250323,
+    "AP": 0.7582939396529944,
+    "ROC_AUC": 0.7846011483012226,
+    "macro_monthly_AP": 0.7584833052187654,
+    "delta_hits_vs_recency": 52,
+    "worst_month_delta": 0,
+    "months_better": 4,
+    "months_worse": 0,
+    "LR_iterations": null
+  },
+  "criterion": [
+    "total additional top20 hits",
+    "worst-month additional hits",
+    "pooled validation AP",
+    "simpler configuration"
+  ],
+  "note": "Training-defined feature candidates; validation-based shared-plan choice. No causal or independent performance claim."
+}
