@@ -2,3 +2,14 @@
 *.py text eol=lf
 *.ipynb text eol=lf
 *.json text eol=lf
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary
+*.gz binary
+*.joblib binary
+*.keras binary
+*.npz binary
+*.npy binary
