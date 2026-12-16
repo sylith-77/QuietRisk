@@ -1,0 +1,55 @@
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>QuietRisk · README</title>
+  <link rel="stylesheet" href="design.css">
+  <script src="cards.js"></script>
+</head>
+<body>
+<script>
+// Lucide 1.8.0 · LICENSE-lucide.txt
+const L = {
+  Info: [["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"M12 16v-4"}],["path",{"d":"M12 8h.01"}]],
+  MoveRight: [["path",{"d":"M18 8L22 12L18 16"}],["path",{"d":"M2 12H22"}]],
+  GitFork: [["circle",{"cx":"12","cy":"18","r":"3"}],["circle",{"cx":"6","cy":"6","r":"3"}],["circle",{"cx":"18","cy":"6","r":"3"}],["path",{"d":"M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"}],["path",{"d":"M12 12v3"}]],
+  CalendarCheck2: [["path",{"d":"M8 2v4"}],["path",{"d":"M16 2v4"}],["path",{"d":"M21 14V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"}],["path",{"d":"M3 10h18"}],["path",{"d":"m16 20 2 2 4-4"}]],
+  ListOrdered: [["path",{"d":"M11 5h10"}],["path",{"d":"M11 12h10"}],["path",{"d":"M11 19h10"}],["path",{"d":"M4 4h1v5"}],["path",{"d":"M4 9h2"}],["path",{"d":"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"}]],
+  UserRoundSearch: [["circle",{"cx":"10","cy":"8","r":"5"}],["path",{"d":"M2 21a8 8 0 0 1 10.434-7.62"}],["circle",{"cx":"18","cy":"18","r":"3"}],["path",{"d":"m22 22-1.9-1.9"}]]
+};
+const icon=(k,w=27)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+L[k].map(([t,a])=>'<'+t+' '+Object.entries(a).map(([n,v])=>n+'="'+v+'"').join(' ')+'/>').join('')+'</svg>';
+
+function art() {
+  const inner = `<g transform="rotate(-8 153 140)"><rect x="53" y="48" width="172" height="175" rx="18" fill="var(--bright)" opacity=".26"/><rect x="63" y="40" width="172" height="175" rx="18" fill="white" stroke="var(--accent)" stroke-width="3"/>
+${[0,1,2].map((k)=>`<g transform="translate(88 ${75+k*52})"><circle r="14" fill="var(--tint)"/><circle cy="-4" r="5" fill="var(--bright)"/><path d="M-9 8Q0 -8 9 8" fill="var(--bright)"/><rect x="27" y="-9" width="${[95,74,54][k]}" height="8" rx="4" fill="var(--accent)"/><rect x="27" y="5" width="${[60,37,26][k]}" height="6" rx="3" fill="var(--line)"/></g>`).join('')}</g>
+<path d="M233 175l41 41" stroke="var(--ink)" stroke-width="16" stroke-linecap="round"/>
+<circle cx="213" cy="150" r="44" fill="white" stroke="var(--ink)" stroke-width="8"/><circle cx="213" cy="140" r="11" fill="var(--bright)"/><path d="M191 171Q213 137 235 171" fill="var(--bright)"/>`;
+  return `<svg class="art" viewBox="0 0 315 260"><circle cx="159" cy="131" r="120" fill="var(--line)" opacity=".39"/><circle cx="159" cy="131" r="107" stroke="white" fill="none" stroke-width="2" stroke-dasharray="3 6"/>${inner}<path d="M21 101v17m-8-8h16M285 34v18m-9-9h18" stroke="var(--bright)" stroke-width="4" stroke-linecap="round"/><circle cx="41" cy="210" r="5" fill="var(--accent)"/></svg>`;
+}
+
+function render(d){
+  const { repo } = d;
+  const C = [0, 1, 2, 3];
+  const chips=xs=>xs.map(s=>`<span class="chip">${s}</span>`).join('')
+  const note=s=>`<div class="flex note">${icon('Info',21)}<div>${s}</div></div>`
+  return {
+    banner: `<div class="hero"><div class="kicker flex">${d.field}</div><h1>${repo}</h1><h2>${d.title}</h2><div class="tags flex">${chips(d.tags)}</div>${art()}</div>`,
+    results: `<div class="grid">${d.stats.map(([n,u,t,s],j)=>`<div class="stat" data-tone="${C[j]}"><div class="num" style="font-size:${n.length>10?29:43}px">${n}<b>${u}</b></div><h3>${t}</h3><p>${s}</p></div>`).join('')}</div>${note(d.context)}`,
+    features: `<div class="brief"><h2>${d.goal}</h2><p>${d.issue}</p></div><div class="grid">${d.features.map(([k,t,x,y,z],j)=>`<div class="feat" data-tone="${C[j]}"><div class="flex"><div class="ico">${icon(k)}</div><div class="step">0${j+1}</div></div><h3>${t}</h3><p>${x}<br>${y}</p><div class="chip">${z}</div></div>`).join('')}</div>`,
+    stack: `<div class="stack">${d.stack.map(([s,...a],j)=>`<div class="flex row" data-tone="${C[j]}"><strong>${s}</strong>${chips(a)}</div>`).join('')}</div>${d.flows.map(([l,...nodes],j)=>`<div class="flow flex" data-tone="${C[j]}"><strong>${l}</strong>${nodes.map(([t,s])=>`<div class="box"><b>${t}</b><p>${s}</p></div>`).join(icon('MoveRight',23))}</div>`).join('')}${note(d.bridge)}`,
+    decisions: `<div class="decisions"><h2 class="head">${icon('GitFork',25)}${d.decision}</h2><div class="timeline">${d.steps.map(([s,p,b,c],j)=>`<div data-tone="${j===3?C[0]:C[j+1]}" class="flex point"><div class="n">0${j+1}</div><div class="info"><h3>${s}</h3><p>${p}</p></div><div class="result"><b>${b}</b><p>${c}</p></div></div>`).join('')}</div></div>`
+  };
+}
+
+for (const [name, content] of Object.entries(render(cardData))) {
+  const section = document.createElement("section");
+  section.id = name;
+  section.className = "tone-0";
+  section.innerHTML = content;
+  for (const el of section.querySelectorAll("[data-tone]")) {
+    el.classList.add("tone-" + el.dataset.tone);
+  }
+  document.body.append(section);
+}
+</script>
+</body>
+</html>
