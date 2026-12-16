@@ -89,11 +89,6 @@ def main():
     truncated=snapshot(p[p.date.le(latest_date)],c[c.record_date.le(latest_date)],latest_date)
     compare=truncated[truncated.has_record_before_cutoff.eq(0)].reset_index(drop=True)
     pd.testing.assert_frame_equal(latest.drop(columns='score').reset_index(drop=True),compare)
-    # Preserve original UCI service, keep its data/artifacts untouched.
-    for name in ['app.py','README.md']:
-        backup=APP/(name.replace('.py','_iranian_backup.py') if name.endswith('.py') else 'README_iranian_backup.md')
-        if not backup.exists():
-            shutil.copy2(APP/name,backup)
     (ART/'internal_candidate_ranking.csv').write_bytes((ROOT/'tables/internal_candidate_ranking.csv').read_bytes())
     (ART/'fold_counts.csv').write_bytes((ROOT/'tables/fold_counts.csv').read_bytes())
     (ART/'internal_budgets.csv').write_bytes((ROOT/'tables/internal_budgets.csv').read_bytes())

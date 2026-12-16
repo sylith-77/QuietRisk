@@ -1,0 +1,5 @@
+﻿method,policy,selected,unique_selected_customers,hits,unique_hit_customers,duplicate_slots,precision,first_selection_lead_median,first_selection_no_event_withinH
+Recency,repeat_allowed,1823,1716,860,860,107,0.471749862863412,102.0,902
+Recency,cooldown180,1823,1823,860,860,0,0.471749862863412,103.0,963
+quiet_only_LR,repeat_allowed,1823,1145,1047,666,678,0.5743280307185957,128.0,520
+quiet_only_LR,cooldown180,1823,1823,887,887,0,0.48656061437191445,134.0,936

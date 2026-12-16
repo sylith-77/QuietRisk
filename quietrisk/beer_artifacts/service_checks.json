@@ -56,13 +56,10 @@
     {
       "check": "Submission documents exist",
       "passed": true
-    },
-    {
-      "check": "Original UCI app and artifacts preserved",
-      "passed": true
     }
   ],
-  "total": 15,
+  "total": 14,
   "predictive_fits_during_check": 0,
-  "model_sha256": "f4f0ecb46efa3a6a489acb010048840da4aa8ff7db321d25a964009abd373678"
+  "model_sha256": "f4f0ecb46efa3a6a489acb010048840da4aa8ff7db321d25a964009abd373678",
+  "scope": "Beer project subset of the recorded checks. The checks were not rerun."
 }
